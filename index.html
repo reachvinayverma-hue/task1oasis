@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturePlatform - Build the Future Today</title>
+    <meta name="description" content="Transform your ideas into reality with our cutting-edge platform. Experience the perfect blend of innovation and simplicity.">
+    
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: hsl(240, 10%, 3.9%);
+            color: hsl(0, 0%, 98%);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Design System Colors and Gradients */
+        .gradient-hero {
+            background: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(270, 95%, 75%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-card {
+            background: linear-gradient(135deg, hsl(240, 6%, 10%), hsl(240, 10%, 3.9%));
+        }
+
+        .shadow-glow {
+            box-shadow: 0 0 40px hsl(217, 91%, 60%, 0.3);
+        }
+
+        .shadow-card {
+            box-shadow: 0 10px 30px -10px hsl(240, 10%, 3.9%, 0.5);
+        }
+
+        .text-muted {
+            color: hsl(240, 5%, 65%);
+        }
+
+        .text-primary {
+            color: hsl(217, 91%, 60%);
+        }
+
+        .border-color {
+            border-color: hsl(240, 6%, 20%);
+        }
+
+        /* Animations */
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-fade-up {
+            animation: fade-up 0.6s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.8s ease-out forwards;
+        }
+
+        .transition-smooth {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('src/assets/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: hsl(240, 10%, 3.9%, 0.8);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(270, 95%, 75%));
+            color: white;
+            box-shadow: 0 0 40px hsl(217, 91%, 60%, 0.3);
+        }
+
+        .btn-hero:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid hsl(240, 6%, 20%);
+            color: hsl(0, 0%, 98%);
+        }
+
+        .btn-outline:hover {
+            background-color: hsl(240, 6%, 10%);
+            border-color: hsl(217, 91%, 60%);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: hsl(217, 91%, 60%);
+        }
+
+        .stat-label {
+            color: hsl(240, 5%, 65%);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .features h2 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, hsl(240, 6%, 10%), hsl(240, 10%, 3.9%));
+            border: 1px solid hsl(240, 6%, 20%);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 0 40px hsl(217, 91%, 60%, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: hsl(0, 0%, 98%);
+        }
+
+        .feature-description {
+            color: hsl(240, 5%, 65%);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 6rem 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, hsl(240, 6%, 10%), hsl(240, 10%, 3.9%));
+            border: 1px solid hsl(240, 6%, 20%);
+            border-radius: 2rem;
+            padding: clamp(3rem, 8vw, 5rem);
+            text-align: center;
+            box-shadow: 0 10px 30px -10px hsl(240, 10%, 3.9%, 0.5);
+        }
+
+        .cta h2 {
+            font-size: clamp(2.5rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.25rem;
+            color: hsl(240, 5%, 65%);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-note {
+            font-size: 0.875rem;
+            color: hsl(240, 5%, 65%);
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid hsl(240, 6%, 20%);
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-brand {
+            grid-column: span 2;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: hsl(240, 5%, 65%);
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: hsl(240, 5%, 65%);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: hsl(217, 91%, 60%);
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: hsl(240, 5%, 65%);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: hsl(0, 0%, 98%);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid hsl(240, 6%, 20%);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: hsl(240, 5%, 65%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .stats {
+                gap: 1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: span 1;
+            }
+        }
+
+        /* Animation delays for staggered effects */
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content animate-fade-up">
+                <h1>
+                    Build the Future
+                    <br>
+                    <span class="gradient-hero">Today</span>
+                </h1>
+                
+                <p class="text-muted">
+                    Transform your ideas into reality with our cutting-edge platform. 
+                    Experience the perfect blend of innovation and simplicity.
+                </p>
+
+                <div class="btn-group">
+                    <a href="#" class="btn btn-hero">Get Started Free</a>
+                    <a href="#" class="btn btn-outline">Watch Demo</a>
+                </div>
+
+                <div class="stats animate-fade-in">
+                    <div class="stat">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-header animate-fade-up">
+                <h2>
+                    Why Choose <span class="gradient-hero">Our Platform</span>
+                </h2>
+                <p class="text-muted">
+                    Discover the features that make us the preferred choice for developers and businesses worldwide.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card animate-fade-up">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">
+                        Experience blazing-fast performance with our optimized infrastructure that scales with your needs.
+                    </p>
+                </div>
+
+                <div class="feature-card animate-fade-up">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Secure by Design</h3>
+                    <p class="feature-description">
+                        Built with security at its core, featuring end-to-end encryption and advanced threat protection.
+                    </p>
+                </div>
+
+                <div class="feature-card animate-fade-up">
+                    <div class="feature-icon">🔗</div>
+                    <h3 class="feature-title">Easy Integration</h3>
+                    <p class="feature-description">
+                        Seamlessly integrate with your existing tools through our comprehensive API and plugin ecosystem.
+                    </p>
+                </div>
+
+                <div class="feature-card animate-fade-up">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">24/7 Support</h3>
+                    <p class="feature-description">
+                        Get help whenever you need it with our round-the-clock expert support team ready to assist you.
+                    </p>
+                </div>
+
+                <div class="feature-card animate-fade-up">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Global Scale</h3>
+                    <p class="feature-description">
+                        Deploy worldwide with our global infrastructure ensuring low latency and high availability.
+                    </p>
+                </div>
+
+                <div class="feature-card animate-fade-up">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Analytics Driven</h3>
+                    <p class="feature-description">
+                        Make informed decisions with detailed analytics and insights into your application's performance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-card animate-fade-up">
+                <h2>
+                    Ready to Get <span class="gradient-hero">Started?</span>
+                </h2>
+                
+                <p>
+                    Join thousands of developers and businesses who are already building the future with our platform.
+                </p>
+
+                <div class="btn-group">
+                    <a href="#" class="btn btn-hero">Start Free Trial</a>
+                    <a href="#" class="btn btn-outline">Schedule Demo</a>
+                </div>
+
+                <p class="cta-note">
+                    No credit card required • 14-day free trial • Cancel anytime
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="gradient-hero">FuturePlatform</h3>
+                    <p>
+                        Building the next generation of digital experiences with cutting-edge technology and innovative solutions.
+                    </p>
+                    <div class="footer-links">
+                        <a href="#">Twitter</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 FuturePlatform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
